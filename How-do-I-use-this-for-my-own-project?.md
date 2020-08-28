@@ -41,7 +41,7 @@ should be a child of your chosen training scene. If GUI is enabled, it will also
 create a `gui` child, which further has every open window as a child.
 
 The entities you intend to 'AI' with NEAT must be scenes, but this again is explained in
-[the next section](#How-to-make-your-agent-fit-for-NEAT). They must however be in the
+[the next section](#How-to-make-your-players-fit-for-NEAT). They must however be in the
 scene tree somewhere, and you should be able to add/remove them easily. In my demo
 projects I always placed these entities as children of an easily accessible node.
 

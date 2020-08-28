@@ -1,4 +1,3 @@
-# How to use NEAT for Godot [WIP!!!]
 This page aims to explain how you can use NEAT for your own godot projects, and
 what you should watch out for, when using it.
 

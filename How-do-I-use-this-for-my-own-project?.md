@@ -123,12 +123,20 @@ you can turn the highlighter off in the
 [params](https://github.com/pastra98/NEAT_for_Godot/wiki/Finding-the-right-parameters)
 class.
 
-The last tip I want to leave you with from this section, is to turn off collisions
-between your bodies while you're still training - provided that they all start at
-the same location (as do my landers and cars).
+### some tips
+- NEAT has a better chance of finding good network topologies if there are fewer 
+inputs and outputs. Especially keeping the number of outputs an agent can perform
+as low as possible seems to be very helpful.
+- If you use a lot of inputs, experiment with `num_initial_links` in `params`. I
+found that it keeping it at roughly half of your inputs works well, but try it out
+yourself.
+- Turn off collisions between your bodies while you're still training - provided 
+that they all start at the same location (as do my landers and cars).
+- Keep your agent body scenes as simple as possible, to allow training as many agents
+as possible at the same time. E.g. by limiting the number of colliders for example.
 
-You can always reference the lander, car and xor_tester scripts to see what an agent
-body should look like.
+_You can always reference the lander, car and xor_tester scripts to see what an agent
+body should look like._
 
 ## How to train your agents
 

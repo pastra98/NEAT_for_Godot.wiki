@@ -1,7 +1,7 @@
 This page aims to explain how you can use NEAT for your own godot projects, and
 what you should watch out for, when using it.
 
-## Basic project structure
+# Basic project structure
 The two folders you'll need from this repository are `/NEAT_code` and `/NEAT_usability`.
 The `/demos` folder should provide examples of how NEAT can be used, but it contains
 no code used in the library
@@ -9,13 +9,13 @@ no code used in the library
 [this page](https://github.com/pastra98/NEAT_for_Godot/wiki/About-the-included-demos...)
 for further explanations).
 
-### NEAT_code
+## NEAT_code
 The most important folder is of course `/NEAT_code`, it contains everything that is
 required to run the algorithm. How the algorithm works, and what each file (=class)
 does is explained in detail in the page
 [How does NEAT work?](https://github.com/pastra98/NEAT_for_Godot/wiki/How-does-NEAT-work%3F)
 
-### NEAT_usability
+## NEAT_usability
 Including `/NEAT_usability` is optional, but it provides three useful functions:
 - A GUI that consists of a window that shows all currently active species and genomes,
 along with a window that provides a graphical representation of neural networks. The
@@ -24,7 +24,7 @@ GUI scripts and scenes are stored in `/gui`, the only used gui-texture is found 
 - `/standalone_scripts`, which will be discussed in [After training](#After-training).
 - `/camera` provides a simple camera for zooming and panning a scene.
 
-### Your own project
+## Your own project
 With that out of the way, how should you structure your project to include NEAT?
 
 Whichever scene you choose to run NEAT in (I always chose the main scene), it should
@@ -77,7 +77,7 @@ root
              |-- ...
 ```
 
-## How to make your players fit for NEAT
+# How to make your players fit for NEAT
 From now on I'll be referring to the entity you mean to put intelligence into as
 the 'agent body' because this is how I call it in the code. I'm not just calling it
 'agent' because that is it's own class, specifically the class that actually connects the
@@ -124,7 +124,7 @@ you can turn the highlighter off in the
 [params](https://github.com/pastra98/NEAT_for_Godot/wiki/Finding-the-right-parameters)
 class.
 
-### some tips
+## some tips
 - NEAT has a better chance of finding good network topologies if there are fewer 
 inputs and outputs. Especially keeping the number of outputs an agent can perform
 as low as possible seems to be very helpful.
@@ -142,7 +142,7 @@ _You can always reference the
 [xor_tester.gd](https://github.com/pastra98/NEAT_for_Godot/blob/master/src/demos/cars/car/car.gd)
 scripts to see what an agent body should look like._
 
-## How to train your agents
+# How to train your agents
 As mentioned before, you interact with NEAT using the GeneticAlgorithm class. The way
 I have set up NEAT in all of the demos is to attach a script to the `TrainingScene`
 that runs as a main script and initializes GeneticAlgorithm (abbreviated as ga).
@@ -154,7 +154,7 @@ Take a look at the main scenes of the 3 demos:
 
 They all follow a similar pattern, which I will lay down here.
 
-### Initializing GeneticAlgorithm
+## Initializing GeneticAlgorithm
 Because GeneticAlgorithm is a registered class in the namespace, you can simply
 make a new instance without providing a path to the script with `GeneticAlgorithm.instance()`.
 Here's the arguments you need to pass to it:
@@ -178,12 +178,12 @@ Here's the arguments you need to pass to it:
    source code. If you want to load params stored in a json, just provide the name
    of the config as an argument, without the `.json` extension.
 
-### Placing the Agent bodies in the scene
-### Letting the AI take control over your agents
+## Placing the Agent bodies in the scene
+## Letting the AI take control over your agents
 (ga.next_timestep())
-### Starting a new generation
-### Stopping the GeneticAlgorithm once you're done
+## Starting a new generation
+## Stopping the GeneticAlgorithm once you're done
 
-## How to use the GUI
+# How to use the GUI
 
-## After training
+# After training

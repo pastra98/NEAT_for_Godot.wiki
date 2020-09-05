@@ -31,7 +31,7 @@ Whichever scene you choose to run NEAT in (I always chose the main scene), it sh
 be a scene specifically for training NEAT. After you have included the `/NEAT_code`
 and/or `NEAT_usability` folders in your resources, you should have a few new classes
 in your namespace, because I appended the `class_name` property to every script in
-the code folder. A restart of your project is sometimes required for them to
+the code folder. A restart of the godot editor is sometimes required for them to
 show up.
 
 The only class you will interact with, is the `GeneticAlgorithm` class, which is
@@ -57,13 +57,14 @@ randomization functions that generate a new seed every time they are called.
 Just add these three singletons in `ProjectSettings->Autoload`, tick the singleton box,
 godot will generate uppercase names based on the filenames- leave it like that.
 
-As mentioned before, you can always take a look at the demos, here is an illustration
-of what your scene hierarchy may look like:
+As mentioned before, you can always take a look at the demos, but here is an
+illustration of what your scene hierarchy may look like:
 ```
-|root
+root
 |--- Innovations
 |--- Params
 |--- Utils
+|
 |--- TrainingScene
      |-- ga
      |   |-- gui
@@ -93,7 +94,7 @@ These agent bodies must be scenes, because they are instanced using `instance()`
 as can be seen in the `agent.gd` class. It is of course possible to change this,
 but I assume that most people will use scenes anyways.
 
-Your bodies must have a script attached, that must contain these methods:
+Your bodies must have a script attached that contains these methods:
 - `sense() -> Array`: The information you want to feed your network with. 
 Must return an array of numbers, for example the distances to the walls of a track,
 or the angle required to shoot an enemy... Just make sure that the numbers are not
@@ -135,10 +136,53 @@ that they all start at the same location (as do my landers and cars).
 - Keep your agent body scenes as simple as possible, to allow training as many agents
 as possible at the same time. E.g. by limiting the number of colliders for example.
 
-_You can always reference the lander, car and xor_tester scripts to see what an agent
-body should look like._
+_You can always reference the
+[lander.gd](https://github.com/pastra98/NEAT_for_Godot/blob/master/src/demos/lunar_lander/Lander/lander.gd),
+[car.gd](https://github.com/pastra98/NEAT_for_Godot/blob/master/src/demos/cars/car/car.gd) and
+[xor_tester.gd](https://github.com/pastra98/NEAT_for_Godot/blob/master/src/demos/cars/car/car.gd)
+scripts to see what an agent body should look like._
 
 ## How to train your agents
+As mentioned before, you interact with NEAT using the GeneticAlgorithm class. The way
+I have set up NEAT in all of the demos is to attach a script to the `TrainingScene`
+that runs as a main script and initializes GeneticAlgorithm (abbreviated as ga).
+
+Take a look at the main scenes of the 3 demos:
+- [car_main](https://github.com/pastra98/NEAT_for_Godot/blob/master/src/demos/cars/car_main.gd)
+- [lander_main](https://github.com/pastra98/NEAT_for_Godot/blob/master/src/demos/lunar_lander/lander_main.gd)
+- [xor_main](https://github.com/pastra98/NEAT_for_Godot/blob/master/src/demos/xor/xor_main.gd)
+
+They all follow a similar pattern, which I will lay down here.
+
+### Initializing GeneticAlgorithm
+Because GeneticAlgorithm is a registered class in the namespace, you can simply
+make a new instance without providing a path to the script with `GeneticAlgorithm.instance()`.
+Here's the arguments you need to pass to it:
+
+1. The number of inputs to the networks you wish to train (= size of array returned
+   by `agent_body.sense()`)
+2. The number of outputs the network will give (= size of the array given as
+   an argument to `agent_body.act()`).
+3. The path to your `agent_body` scene.
+4. If a gui node should be instanced. Set this to false if you don't include `NEAT_usability`
+   in your projects resources.
+5. custom_params_name (can be omitted). Set this to the (string) name of your params file.
+   Params is the singleton class that holds configurable parameters used by all the
+   scripts in `/NEAT_code`, detailed info about them can be found
+   [here](https://github.com/pastra98/NEAT_for_Godot/wiki/Finding-the-right-parameters).
+   As soon as you have initialized GeneticAlgorithm once, a json file called
+   `Default.json` can be found in your `user://YourProjectName/param_configs` folder.
+   The values stored in the json are the ones that are the variable values in the
+   `/NEAT_code/params.gd` source code. If you want to try different parameters, you
+   can copy/rename this file and change the values there, instead of touching the
+   source code. If you want to load params stored in a json, just provide the name
+   of the config as an argument, without the `.json` extension.
+
+### Placing the Agent bodies in the scene
+### Letting the AI take control over your agents
+(ga.next_timestep())
+### Starting a new generation
+### Stopping the GeneticAlgorithm once you're done
 
 ## How to use the GUI
 

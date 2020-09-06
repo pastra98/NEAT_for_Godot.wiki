@@ -6,7 +6,7 @@ quality of the code in the demos is admittedly lower than the code found in the
 
 # Running the demos
 The default main scene as soon as you open `project.gd` is a canvas scene that
-serves as a launcher to all other demos. Just hit `f5` as once the project is loaded,
+serves as a launcher to all other demos. Just hit `f5` once the project is loaded,
 and you should be good to go.
 
 ## If your run into performance issues

@@ -31,3 +31,5 @@ have collected more experience._
 - `allowed_gens_no_improvement`
 - `old_age`
 - `curr_activation_func`
+
+_Paul Straberger, 2020_

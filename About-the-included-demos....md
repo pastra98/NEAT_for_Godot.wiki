@@ -66,3 +66,5 @@ After the agent has computed an output for every case, the fitness is constitute
 `4` minus the sum of errors.
 
 _This page is still pretty WIP, let me know if anything here has confused you (:_
+
+_Paul Straberger, 2020_

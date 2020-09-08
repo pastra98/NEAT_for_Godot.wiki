@@ -284,3 +284,5 @@ to the `GeneticAlgorithm` class.
 Utils just stores a bunch of utility functions.
 
 _Thats it for now, let me know if you have any questions._
+
+_Paul Straberger, 2020._

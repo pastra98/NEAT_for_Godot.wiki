@@ -345,3 +345,5 @@ _I hope I have covered everything you need to know to get started using NEAT, mo
 detailed information can be found in the other wiki pages. Feel free to ask me anything
 if you have problems getting this to work, or if you want to share improvements to
 the documentation._
+
+_Paul Straberger, 2020_

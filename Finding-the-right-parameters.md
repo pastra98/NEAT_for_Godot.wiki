@@ -14,7 +14,7 @@ to `GeneticAlgorithm.new()`.
 _This is just a list of settings that might be worth a look, please read the source
 code for further information. I will append some tips and best practices once I
 have collected more experience._
-- `num_initial_links`
+- `num_initial_links`: Increasing the number of initial links can sometimes help the neural networks converge quicker on a solution, e.g. in the car race scenario.
 - `asex_prob`
 - `prob_add_neuron`
 - `prob_add_link`
